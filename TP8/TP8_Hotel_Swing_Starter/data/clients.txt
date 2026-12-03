@@ -1,0 +1,2 @@
+C001;Sara El Amrani;sara@example.com;demo123
+C002;Yassine Idrissi;yassine@example.com;demo456
