@@ -3,7 +3,7 @@ public class Client {
     private String nom;
     private String email;
     private int age;
-    private boolean interdit;   // interdit de séjour
+    private boolean interdit;   
 
     public Client(int id, String nom, String email, int age) {
         this.id = id;

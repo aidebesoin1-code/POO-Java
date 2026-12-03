@@ -12,4 +12,9 @@ public class Reservation {
     public void setChambreNumero(int n){chambreNumero=n;} public void setPersonnes(int n){personnes=n;}
     public void setArrivee(LocalDate d){arrivee=d;} public void setDepart(LocalDate d){depart=d;}
     public void setStatut(Statut s){statut=s;}
+
+    /** Active = ni annulee, ni terminee (elle bloque donc la chambre). */
+    public boolean estActive(){return statut!=Statut.ANNULEE && statut!=Statut.TERMINEE;}
+    /** Intervalles [arrivee, depart[ : le jour du depart est libre pour une nouvelle arrivee (10->15 et 15->18 OK). */
+    public boolean chevauche(LocalDate autreArrivee,LocalDate autreDepart){return arrivee.isBefore(autreDepart) && autreArrivee.isBefore(depart);}
 }

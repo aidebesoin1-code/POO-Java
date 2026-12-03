@@ -1,0 +1,9 @@
+C001;Sara El Amrani;sara@example.com;demo123
+C002;Yassine Idrissi;yassine@example.com;demo456
+C003;Lina Benali;lina@example.com;lina123
+C004;Omar Haddad;omar@example.com;omar123
+C005;Camille Dupont;camille@example.com;camille123
+C006;Lucas Martin;lucas@example.com;lucas123
+C007;Emma Schmitt;emma@example.com;emma123
+C008;Karim Bouzid;karim@example.com;karim123
+COO9;Pape Ibrahima MBAYE;papeibrahimambaye888@gmail.com;demo123
