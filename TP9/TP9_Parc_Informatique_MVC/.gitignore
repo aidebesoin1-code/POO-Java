@@ -1,0 +1,7 @@
+out/
+out-tests/
+*.tmp
+*.class
+.idea/
+*.iml
+.vscode/
