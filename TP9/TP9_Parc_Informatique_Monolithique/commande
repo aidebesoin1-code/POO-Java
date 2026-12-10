@@ -1,6 +1,12 @@
 Commandes git pour faire un push directement dans le terminal
 
+#Pour envoyer
 
 git add .
 git commit -m "NomDuCommit"
 git push
+
+#Pour recevoir 
+
+git status
+git pull
