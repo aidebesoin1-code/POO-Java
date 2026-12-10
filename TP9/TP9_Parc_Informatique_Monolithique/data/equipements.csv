@@ -1,0 +1,9 @@
+id;reference;designation;categorie;prix;date;statut
+1;PC001;Dell Latitude 5440;Portable;8500.0;2025-09-12;AFFECTE
+2;PC002;HP ProDesk;Fixe;6200.0;2025-10-03;DISPONIBLE
+3;IMP01;HP LaserJet;Imprimante;2800.0;2025-11-10;DISPONIBLE
+4;VID01;Epson EB-X49;Videoprojecteur;5400.0;2025-08-22;EN_MAINTENANCE
+5;PC003;Lenovo ThinkPad;Portable;9900.0;2026-02-14;DISPONIBLE
+6;IMP02;Canon i-SENSYS;Imprimante;3100.0;2024-06-20;HORS_SERVICE
+7;PC004;Acer Veriton;Fixe;5700.0;2025-05-18;AFFECTE
+8;VID02;BenQ MX560;Videoprojecteur;4600.0;2025-12-02;DISPONIBLE
