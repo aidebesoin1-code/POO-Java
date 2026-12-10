@@ -1,0 +1,6 @@
+Commandes git pour faire un push directement dans le terminal
+
+
+git add .
+git commit -m "NomDuCommit"
+git push
