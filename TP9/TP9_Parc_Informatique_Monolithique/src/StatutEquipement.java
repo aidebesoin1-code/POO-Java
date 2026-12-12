@@ -1,1 +1,0 @@
-public enum StatutEquipement { DISPONIBLE, AFFECTE, EN_MAINTENANCE, HORS_SERVICE }
