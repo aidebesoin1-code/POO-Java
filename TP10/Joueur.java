@@ -1,5 +1,5 @@
 // TP10/Joueur.java
-public class Joueur {
+public class Joueur implements Identifiable {
 
     private String id;
     private String pseudo;
@@ -13,6 +13,7 @@ public class Joueur {
         setClassement(classement);
     }
 
+    @Override
     public String getId() {
         return id;
     }
@@ -46,6 +47,19 @@ public class Joueur {
             throw new IllegalArgumentException("Le classement doit etre positif ou nul : " + classement);
         }
         this.classement = classement;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Joueur)) return false;
+        Joueur autre = (Joueur) obj;
+        return id.equals(autre.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
     }
 
     public void afficherInformations() {

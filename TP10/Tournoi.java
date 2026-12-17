@@ -1,22 +1,23 @@
 // TP10/Tournoi.java
-import java.util.ArrayList;
+import java.util.HashSet;
 
-public class Tournoi {
+public class Tournoi implements Identifiable {
 
     private String id;
     private String nom;
     private String jeu;
     private int capaciteMax;
-    private ArrayList<Joueur> joueurs;
+    private HashSet<Joueur> participants;
 
     public Tournoi(String id, String nom, String jeu, int capaciteMax) {
         this.id = id;
         this.nom = nom;
         this.jeu = jeu;
         this.capaciteMax = capaciteMax;
-        this.joueurs = new ArrayList<>();
+        this.participants = new HashSet<>();
     }
 
+    @Override
     public String getId() {
         return id;
     }
@@ -49,25 +50,29 @@ public class Tournoi {
         this.capaciteMax = capaciteMax;
     }
 
-    public ArrayList<Joueur> getJoueurs() {
-        return joueurs;
+    public HashSet<Joueur> getParticipants() {
+        return participants;
     }
 
-    public void setJoueurs(ArrayList<Joueur> joueurs) {
-        this.joueurs = joueurs;
+    public void setParticipants(HashSet<Joueur> participants) {
+        this.participants = participants;
     }
 
     public void inscrireJoueur(Joueur joueur) throws CapaciteDepasseeException {
-        if (joueurs.size() >= capaciteMax) {
+        if (participants.contains(joueur)) {
+            System.out.println("Inscription de " + joueur.getPseudo() + " refusee : deja inscrit.");
+            return;
+        }
+        if (participants.size() >= capaciteMax) {
             throw new CapaciteDepasseeException("Inscription de " + joueur.getPseudo()
                     + " refusee : le tournoi " + nom + " est complet (" + capaciteMax + " joueurs).");
         }
-        joueurs.add(joueur);
+        participants.add(joueur);
         System.out.println("Inscription de " + joueur.getPseudo() + " acceptee.");
     }
 
     public void desinscrireJoueur(String id) {
-        boolean supprime = joueurs.removeIf(joueur -> joueur.getId().equals(id));
+        boolean supprime = participants.removeIf(joueur -> joueur.getId().equals(id));
         if (supprime) {
             System.out.println("Joueur " + id + " desinscrit.");
         } else {
@@ -78,12 +83,12 @@ public class Tournoi {
     public void afficherParticipants() {
         System.out.println("Participants du tournoi " + nom + " (" + jeu + ") : "
                 + nombreParticipants() + "/" + capaciteMax);
-        for (Joueur joueur : joueurs) {
+        for (Joueur joueur : participants) {
             joueur.afficherInformations();
         }
     }
 
     public int nombreParticipants() {
-        return joueurs.size();
+        return participants.size();
     }
 }

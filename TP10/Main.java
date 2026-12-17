@@ -75,5 +75,64 @@ public class Main {
             System.out.println("Erreur : " + e.getMessage());
         }
         gestion.rechercherJoueur("J001").afficherInformations();
+
+        System.out.println("\n===== Partie 3 : HashSet, equals et hashCode =====");
+        // Avant : une classe qui ne redefinit ni equals ni hashCode
+        class JoueurSansEquals {
+            String id;
+            JoueurSansEquals(String id) {
+                this.id = id;
+            }
+        }
+        java.util.HashSet<JoueurSansEquals> avant = new java.util.HashSet<>();
+        avant.add(new JoueurSansEquals("J001"));
+        avant.add(new JoueurSansEquals("J001"));
+        System.out.println("Sans equals/hashCode : " + avant.size() + " elements");
+
+        // Apres : Joueur redefinit equals et hashCode sur l'id
+        java.util.HashSet<Joueur> participants = new java.util.HashSet<>();
+        Joueur a = new Joueur("J001", "Pape", "pape@mail.com", 1);
+        Joueur b = new Joueur("J001", "Pape bis", "papebis@mail.com", 2);
+        participants.add(a);
+        participants.add(b);
+        System.out.println("Avec equals/hashCode : " + participants.size() + " element");
+
+        System.out.println("\n----- Double inscription dans un tournoi -----");
+        Tournoi valorant = new Tournoi("T002", "Tournoi Valorant", "Valorant", 4);
+        try {
+            valorant.inscrireJoueur(a);
+            valorant.inscrireJoueur(b);
+        } catch (CapaciteDepasseeException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+        System.out.println("Nombre de participants : " + valorant.nombreParticipants());
+
+        System.out.println("\n===== Partie 4 : Gestionnaire generique =====");
+        Gestionnaire<Joueur> joueurs = new Gestionnaire<>();
+        Gestionnaire<Tournoi> tournois = new Gestionnaire<>();
+
+        joueurs.ajouter(j1);
+        joueurs.ajouter(j2);
+        tournois.ajouter(tournoi);
+        tournois.ajouter(valorant);
+
+        System.out.println("Liste des joueurs :");
+        for (Joueur joueur : joueurs.lister()) {
+            joueur.afficherInformations();
+        }
+        System.out.println("Liste des tournois :");
+        for (Tournoi t : tournois.lister()) {
+            System.out.println(t.getId() + " - " + t.getNom());
+        }
+
+        System.out.println("Recherche de T002 : " + tournois.rechercher("T002").getNom());
+        tournois.supprimer("T002");
+        System.out.println("Apres suppression, recherche de T002 : " + tournois.rechercher("T002"));
+
+        try {
+            joueurs.ajouter(b);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
     }
 }
