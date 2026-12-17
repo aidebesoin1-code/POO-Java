@@ -38,5 +38,42 @@ public class Main {
         tournoi.desinscrireJoueur("J002");
         tournoi.desinscrireJoueur("J999");
         System.out.println("Nombre de participants : " + tournoi.nombreParticipants());
+
+        System.out.println("\n===== Partie 2 : GestionJoueurs (HashMap) =====");
+        GestionJoueurs gestion = new GestionJoueurs();
+        for (Joueur joueur : tous) {
+            gestion.ajouterJoueur(joueur);
+        }
+        gestion.afficherJoueurs();
+
+        System.out.println("\n----- Recherche de J003 -----");
+        Joueur trouve = gestion.rechercherJoueur("J003");
+        if (trouve != null) {
+            trouve.afficherInformations();
+        } else {
+            System.out.println("Joueur introuvable.");
+        }
+
+        System.out.println("\n----- Modification de J003 -----");
+        gestion.modifierJoueur("J003", "AwaPro", "awapro@mail.com", 1);
+        gestion.rechercherJoueur("J003").afficherInformations();
+
+        System.out.println("\n----- Suppression de J005 -----");
+        gestion.supprimerJoueur("J005");
+        gestion.afficherJoueurs();
+
+        System.out.println("\n----- Probleme : put() avec un id existant -----");
+        java.util.HashMap<String, Joueur> sansValidation = new java.util.HashMap<>();
+        sansValidation.put("J001", j1);
+        sansValidation.put("J001", j2);
+        System.out.println("J001 correspond maintenant a : " + sansValidation.get("J001").getPseudo());
+
+        System.out.println("\n----- Solution : validation avant l'insertion -----");
+        try {
+            gestion.ajouterJoueur(new Joueur("J001", "Intrus", "intrus@mail.com", 9));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+        gestion.rechercherJoueur("J001").afficherInformations();
     }
 }
