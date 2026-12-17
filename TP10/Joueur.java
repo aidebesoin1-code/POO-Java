@@ -10,7 +10,7 @@ public class Joueur {
         this.id = id;
         this.pseudo = pseudo;
         this.email = email;
-        this.classement = classement;
+        setClassement(classement);
     }
 
     public String getId() {
@@ -42,6 +42,14 @@ public class Joueur {
     }
 
     public void setClassement(int classement) {
+        if (classement < 0) {
+            throw new IllegalArgumentException("Le classement doit etre positif ou nul : " + classement);
+        }
         this.classement = classement;
+    }
+
+    public void afficherInformations() {
+        System.out.println("ID : " + id + " | Pseudo : " + pseudo
+                + " | Email : " + email + " | Classement : " + classement);
     }
 }
