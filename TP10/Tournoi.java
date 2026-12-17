@@ -1,13 +1,14 @@
 // TP10/Tournoi.java
 import java.util.HashSet;
 
-public class Tournoi implements Identifiable {
+public abstract class Tournoi implements Identifiable {
 
     private String id;
     private String nom;
     private String jeu;
     private int capaciteMax;
     private HashSet<Joueur> participants;
+    private StrategieScore strategieScore;
 
     public Tournoi(String id, String nom, String jeu, int capaciteMax) {
         this.id = id;
@@ -56,6 +57,23 @@ public class Tournoi implements Identifiable {
 
     public void setParticipants(HashSet<Joueur> participants) {
         this.participants = participants;
+    }
+
+    public abstract String getRegles();
+
+    public StrategieScore getStrategieScore() {
+        return strategieScore;
+    }
+
+    public void setStrategieScore(StrategieScore strategieScore) {
+        this.strategieScore = strategieScore;
+    }
+
+    public int calculerPoints(int scoreJoueur, int scoreAdversaire) {
+        if (strategieScore == null) {
+            throw new IllegalStateException("Aucune strategie de score definie pour " + nom + ".");
+        }
+        return strategieScore.calculerPoints(scoreJoueur, scoreAdversaire);
     }
 
     public void inscrireJoueur(Joueur joueur) throws CapaciteDepasseeException {

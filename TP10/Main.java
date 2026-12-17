@@ -22,7 +22,7 @@ public class Main {
         }
 
         System.out.println("\n===== Test des inscriptions =====");
-        Tournoi tournoi = new Tournoi("T001", "Tournoi FIFA", "FIFA", 4);
+        Tournoi tournoi = new TournoiIndividuel("T001", "Tournoi FIFA", "FIFA", 4);
         for (Joueur joueur : tous) {
             try {
                 tournoi.inscrireJoueur(joueur);
@@ -98,7 +98,7 @@ public class Main {
         System.out.println("Avec equals/hashCode : " + participants.size() + " element");
 
         System.out.println("\n----- Double inscription dans un tournoi -----");
-        Tournoi valorant = new Tournoi("T002", "Tournoi Valorant", "Valorant", 4);
+        Tournoi valorant = new TournoiIndividuel("T002", "Tournoi Valorant", "Valorant", 4);
         try {
             valorant.inscrireJoueur(a);
             valorant.inscrireJoueur(b);
@@ -134,5 +134,81 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
         }
+
+        System.out.println("\n===== Partie 5 : Factory =====");
+        String[] types = {"INDIVIDUEL", "EQUIPE", "ELIMINATION", "INCONNU"};
+        for (String type : types) {
+            try {
+                Tournoi t = TournoiFactory.creerTournoi(type, "T-" + type, "Championnat FIFA");
+                System.out.println(t.getClass().getSimpleName() + " cree : " + t.getRegles());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Erreur : " + e.getMessage());
+            }
+        }
+
+        System.out.println("\n===== Partie 6 : Strategy =====");
+        Tournoi fifa = TournoiFactory.creerTournoi("INDIVIDUEL", "T003", "Coupe FIFA");
+        StrategieScore[] strategies = {new ScoreClassique(), new ScoreCompetitif(), new ScoreBonus()};
+        for (StrategieScore strategie : strategies) {
+            fifa.setStrategieScore(strategie);
+            System.out.println(strategie.getClass().getSimpleName()
+                    + " | victoire 3-0 : " + fifa.calculerPoints(3, 0)
+                    + " | victoire 3-1 : " + fifa.calculerPoints(3, 1)
+                    + " | nul 2-2 : " + fifa.calculerPoints(2, 2)
+                    + " | defaite 0-2 : " + fifa.calculerPoints(0, 2));
+        }
+
+        System.out.println("\n===== Partie 7 : Observer =====");
+        fifa.setStrategieScore(new ScoreClassique());
+        Match match = new Match("M001", j1, j2, new Resultat(3, 1));
+        match.ajouterObservateur(new NotificationJoueur());
+        match.ajouterObservateur(new MiseAJourClassement(fifa));
+        match.ajouterObservateur(new JournalEvenements());
+        match.terminerMatch();
+        try {
+            match.terminerMatch();
+        } catch (IllegalStateException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+
+        System.out.println("\n===== Partie 8 : Championnat interuniversitaire =====");
+        Championnat championnat = ChampionnatFactory.creerChampionnat("CLASSIQUE", "C001", "Championnat interuniversitaire");
+        Etablissement junia = new Etablissement("E001", "Junia ISEN");
+        Etablissement ucad = new Etablissement("E002", "UCAD");
+        Equipe lions = new Equipe("EQ001", "Lions");
+        Equipe aigles = new Equipe("EQ002", "Aigles");
+        try {
+            championnat.inscrireEtablissement(junia);
+            championnat.inscrireEtablissement(ucad);
+            junia.ajouterEquipe(lions);
+            ucad.ajouterEquipe(aigles);
+            lions.ajouterJoueur(j1);
+            lions.ajouterJoueur(j2);
+            aigles.ajouterJoueur(j3);
+            aigles.ajouterJoueur(j4);
+        } catch (DoublonException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+
+        try {
+            lions.ajouterJoueur(j1);
+        } catch (DoublonException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+        try {
+            championnat.inscrireEtablissement(junia);
+        } catch (DoublonException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+
+        System.out.println("Recherche de E002 : " + championnat.getEtablissements().rechercher("E002").getNom());
+
+        Rencontre aller = new Rencontre("R001", lions, aigles);
+        aller.ajouterObservateur(championnat);
+        aller.terminer(2, 1);
+        Rencontre retour = new Rencontre("R002", aigles, lions);
+        retour.ajouterObservateur(championnat);
+        retour.terminer(1, 1);
+        championnat.afficherClassement();
     }
 }
